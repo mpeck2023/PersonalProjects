@@ -1,6 +1,6 @@
 import sys
 from PIL import Image, ImageEnhance
-image_name = "IMG_1403.jpeg"
+image_name = "istockphoto-104241161-612x612.jpg"
 size = 150
 
 with Image.open(image_name) as image:
@@ -15,7 +15,7 @@ with Image.open(image_name) as image:
 #@@BBRR**##$$PPXX00wwooIIccvv::++!!~~""..,,  " .-:=+##","$@B%8&WM#*oahkbdpqwmZO0QLCJUYXzcvunxrjft/\\|()1{}[]?-_+~<>i!lI;:,\"\^`'. "
 dark_to_bright = "  .:--+#@@"
 bright_to_dark = dark_to_bright[::-1]
-lines = [[dark_to_bright[int(image.getpixel((i,j)) / max(image_px) * (len(dark_to_bright) - 1))] for i in range(image.width)] for j in range(image.height)]
+lines = [[bright_to_dark[int(image.getpixel((i,j)) / max(image_px) * (len(dark_to_bright) - 1))] for i in range(image.width)] for j in range(image.height)]
 lines = ["".join(line) for line in lines]
 image.save("output.png")
 print(lines)
